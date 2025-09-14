@@ -1,0 +1,22 @@
+spring:
+  application:
+    name = Foult
+resilience4j:
+  ratelimiter:
+    instances:
+      otpService:
+        limit-for-period: 3       # Only 3 requests allowed
+        limit-refresh-period: 1m  # Time window of 1 minute
+        timeout-duration: 0  # don't wait for a permit
+server:
+  port: 9090
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include=*:
+
+  endpoint:
+    health:
+      show-details=always:
